@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Child Video</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fa;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .upload-box {
+            max-width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ddd;
+        }
+
+        h2 {
+            text-align: center;
+            color: #193b64;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button, .back {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #2677bd;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            box-sizing: border-box;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back {
+            background: #193b64;
+        }
+
+        .message {
+            text-align: center;
+            color: #155724;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="upload-box">
+
+    <h2>Upload Child Video</h2>
+
+    <p>Select your child and upload a recorded video for activity analysis.</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          action="/upload-video"
+          enctype="multipart/form-data">
+
+        <label>Select Child</label>
+
+        <select name="child_id" required>
+            <option value="">Choose Child</option>
+
+            {% for child in children %}
+                <option value="{{ child[0] }}">
+                    {{ child[1] }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Choose Video</label>
+
+        <input type="file"
+               name="child_video"
+               accept="video/*"
+               required>
+
+        <button type="submit">Upload Video</button>
+
+    </form>
+
+    <a class="back" href="/parent-dashboard">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

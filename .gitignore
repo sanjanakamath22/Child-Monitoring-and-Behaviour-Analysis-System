@@ -1,0 +1,16 @@
+.env
+*.env
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+uploads/children/*
+uploads/videos/*
+uploads/processed/*
+
+dataset/images/*
+dataset/videos/*
+
+.DS_Store.env

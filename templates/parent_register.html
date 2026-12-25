@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fa;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .register-box {
+            background: white;
+            max-width: 430px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #193b64;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #2677bd;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <h2>Parent Registration</h2>
+
+    <form method="POST" action="/parent-register">
+
+    <input type="text" name="parent_name"
+           placeholder="Parent Full Name" required>
+
+    <input type="email" name="email"
+           placeholder="Email Address" required>
+
+    <input type="tel" name="phone"
+           placeholder="Phone Number" required>
+
+    <input type="password" name="password"
+           placeholder="Create Password" minlength="8" required>
+
+    <input type="password" name="confirm_password"
+           placeholder="Confirm Password" minlength="8" required>
+
+    <button type="submit">Create Account</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

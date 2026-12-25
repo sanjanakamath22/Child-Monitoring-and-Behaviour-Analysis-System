@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Registration</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5fa;
+            margin: 0;
+            padding: 35px 15px;
+        }
+
+        .register-box {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #193b64;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            background: #2677bd;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 13px;
+            margin: 18px 0;
+            border-radius: 7px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 13px;
+            margin: 18px 0;
+            border-radius: 7px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <h2>Child Registration</h2>
+
+    <!-- SUCCESS AND ERROR MESSAGES -->
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            {% if "successfully" in message|lower %}
+                <div class="success-message">
+                    {{ message }}
+                </div>
+            {% else %}
+                <div class="error-message">
+                    {{ message }}
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endwith %}
+
+    <!-- CHILD REGISTRATION FORM -->
+    <form method="POST"
+          action="/child-register"
+          enctype="multipart/form-data">
+
+        <label>Child Full Name</label>
+        <input type="text"
+               name="child_name"
+               placeholder="Enter child's name"
+               required>
+
+        <label>Date of Birth</label>
+        <input type="date"
+               name="dob"
+               required>
+
+        <label>Gender</label>
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Child Photograph</label>
+        <input type="file"
+               name="child_photo"
+               accept="image/jpeg,image/png,image/webp"
+               required>
+
+        <button type="submit">Register Child</button>
+
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+        <a href="/logout">Logout</a>
+    </p>
+
+</div>
+
+</body>
+</html>

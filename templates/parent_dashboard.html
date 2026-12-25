@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 25px;
+            color: #243047;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .header, .child-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        a.button, button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button {
+            background: #16834a;
+            margin-top: 12px;
+        }
+
+        .child-layout {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .child-photo {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .child-details, .videos {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .video-item {
+            margin-bottom: 20px;
+        }
+
+        video {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 8px;
+        }
+
+        h1, h2, h3 {
+            color: #1e3a5f;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Welcome {{ parent_name }}</h1>
+        <h2>Welcome to Your Parent Dashboard</h2>
+
+        <div class="buttons">
+            <a class="button" href="/child-register">Register New Child</a>
+            <a class="button" href="/upload-video">Upload Child Video</a>
+            <a class="button" href="/activity-records">Activity Records</a>
+            <a class="button" href="/reports">View Reports</a>
+            <a class="button" href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <h2>My Registered Children</h2>
+
+    {% if children %}
+
+        {% for child in children %}
+
+        <div class="child-card">
+            <div class="child-layout">
+
+                {% if child[4] %}
+                <img
+                    class="child-photo"
+                    src="{{ url_for('child_photo', child_id=child[0]) }}"
+                    alt="Child photograph">
+                {% endif %}
+
+                <div class="child-details">
+                    <h3>{{ child[1] }}</h3>
+                    <p><strong>Age:</strong> {{ child[2] }} years</p>
+                    <p><strong>Gender:</strong> {{ child[3] }}</p>
+                </div>
+
+                <div class="videos">
+                    <h3>Uploaded Videos</h3>
+
+                    {% if child_videos.get(child[0]) %}
+
+                        {% for video in child_videos[child[0]] %}
+
+                        <div class="video-item">
+                            <video controls>
+                                <source
+                                    src="{{ url_for('child_video', video_id=video[0]) }}"
+                                    type="video/mp4">
+                                Your browser does not support video playback.
+                            </video>
+
+                            <form method="POST"
+                                  action="{{ url_for('analyze_child_video', video_id=video[0]) }}">
+                                <button type="submit">
+                                    Analyze Video with AI
+                                </button>
+                            </form>
+                        </div>
+
+                        {% endfor %}
+
+                    {% else %}
+                        <p>No videos uploaded yet.</p>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+        <div class="child-card">
+            <p>No children registered yet.</p>
+        </div>
+    {% endif %}
+
+</div>
+</body>
+</html>
